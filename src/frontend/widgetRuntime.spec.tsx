@@ -55,6 +55,7 @@ describe('widget runtime metadata', () => {
       'slowcarahead',
       'sectordelta',
       'heartrate',
+      'browsersource',
       'cornername',
       'battle',
     ];
@@ -64,7 +65,13 @@ describe('widget runtime metadata', () => {
     expect(
       rendererNeedsTelemetryInspector([widget('telemetryinspector')])
     ).toBe(true);
-    for (const id of ['cornername', 'flag', 'garagecover', 'sectordelta']) {
+    for (const id of [
+      'browsersource',
+      'cornername',
+      'flag',
+      'garagecover',
+      'sectordelta',
+    ]) {
       expect(rendererNeedsChannel([widget(id)], 'track-state.snapshot')).toBe(
         true
       );
