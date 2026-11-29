@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 import {
   useDashboard,
   useRunningState,
@@ -35,10 +35,6 @@ export const OverlayContainer = memo(() => {
     bridge.toggleLockOverlays();
   }, [bridge]);
 
-  const dashboardRef = useRef(currentDashboard);
-  useEffect(() => {
-    dashboardRef.current = currentDashboard;
-  }, [currentDashboard]);
   const handleDisableWidget = useCallback(
     (widgetId: string) => {
       onDashboardUpdated?.(
@@ -56,10 +52,7 @@ export const OverlayContainer = memo(() => {
 
   const handleOpenWidgetSettings = useCallback(
     (widgetId: string) => {
-      const dashboard = dashboardRef.current;
-      const widget = dashboard?.widgets.find((w) => w.id === widgetId);
-      const widgetType = widget?.type || widgetId;
-      bridge.openWidgetSettings?.(widgetType);
+      bridge.openWidgetSettings?.(widgetId);
     },
     [bridge]
   );

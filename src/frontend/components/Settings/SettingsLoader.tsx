@@ -37,6 +37,7 @@ import { SectorDeltaSettings } from './sections/SectorDeltaSettings';
 import { DeltaSpeedSettings } from './sections/DeltaSpeedSettings';
 import { CarSystemsSettings } from './sections/CarSystemsSettings';
 import { HeartRateSettings } from './sections/HeartRateSettings';
+import { BrowserSourceSettings } from './sections/BrowserSourceSettings';
 import { CornerNameSettings } from './sections/CornerNameSettings';
 import { LapTraceSettings } from './sections/LapTraceSettings';
 import { BattleSettings } from './sections/BattleSettings';
@@ -84,6 +85,7 @@ export const WIDGET_SETTINGS: Record<
   deltaspeed: DeltaSpeedSettings,
   carsystems: CarSystemsSettings,
   heartrate: HeartRateSettings,
+  browsersource: BrowserSourceSettings,
   cornername: CornerNameSettings,
   laptrace: LapTraceSettings,
   battle: BattleSettings,

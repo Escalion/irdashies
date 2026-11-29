@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { OverlayContainer } from './OverlayContainer';
 
 vi.mock('../../WidgetIndex', () => ({
@@ -14,6 +14,7 @@ vi.mock('@irdashies/context', () => ({
   usePitLapStoreUpdater: vi.fn(),
   useWidgetsForThisDisplay: vi.fn(() => []),
   useHiddenWidgetIds: vi.fn(() => new Set()),
+  useContainerOffset: () => ({ x: 0, y: 0 }),
   rendersInOwnWindow: (widget: { id: string; type?: string }) =>
     (widget.type || widget.id) === 'gantry',
   TopSpeedStoreUpdater: vi.fn(),
@@ -37,13 +38,20 @@ import { getWidget } from '../../WidgetIndex';
 const sectorTimingEnabled = () =>
   vi.mocked(SectorTimingUpdater).mock.calls.at(-1)?.[0]?.enabled;
 
-const mockDashboard = (widgets: unknown[]) => {
+const mockDashboard = (
+  widgets: unknown[],
+  options: {
+    editMode?: boolean;
+    openWidgetSettings?: (id: string) => void;
+  } = {}
+) => {
   vi.mocked(useDashboard).mockReturnValue({
     currentDashboard: { widgets },
-    editMode: false,
+    editMode: options.editMode ?? false,
     onDashboardUpdated: vi.fn(),
     bridge: {
       toggleLockOverlays: vi.fn(),
+      openWidgetSettings: options.openWidgetSettings,
     },
     containerBoundsInfo: null,
   } as unknown as ReturnType<typeof useDashboard>);
@@ -94,5 +102,32 @@ describe('OverlayContainer', () => {
     render(<OverlayContainer />);
 
     expect(sectorTimingEnabled()).toBe(true);
+  });
+
+  it('opens settings for the specific widget instance and displays its custom name in Edit Mode', () => {
+    const openWidgetSettings = vi.fn();
+    vi.mocked(getWidget).mockImplementation(
+      () => (() => <div data-testid="widget-body" />) as never
+    );
+    mockDashboard(
+      [
+        {
+          id: 'browsersource-alerts',
+          type: 'browsersource',
+          enabled: true,
+          alwaysEnabled: true,
+          layout: { x: 0, y: 0, width: 1920, height: 1080 },
+          config: { name: 'Stream Alerts', url: 'https://example.com/alerts' },
+        },
+      ],
+      { editMode: true, openWidgetSettings }
+    );
+
+    render(<OverlayContainer />);
+
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Open settings for Stream Alerts' })
+    );
+    expect(openWidgetSettings).toHaveBeenCalledWith('browsersource-alerts');
   });
 });

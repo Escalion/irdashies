@@ -939,6 +939,15 @@ export interface HeartRateConfig {
   sessionVisibility: SessionVisibilitySettings;
 }
 
+export interface BrowserSourceConfig {
+  name: string;
+  url: string;
+  transparentBackground: boolean;
+  customCss: string;
+  showOnlyWhenOnTrack: boolean;
+  sessionVisibility: SessionVisibilitySettings;
+}
+
 export interface LapTimeLogConfig {
   showCurrentLap: boolean;
   showPredictedLap: boolean;
@@ -1606,6 +1615,7 @@ export interface WidgetConfigMap {
   deltaspeed: DeltaSpeedConfig;
   carsystems: CarSystemsConfig;
   heartrate: HeartRateConfig;
+  browsersource: BrowserSourceConfig;
   cornername: CornerNameOverlayConfig;
   battle: BattleConfig;
   laptrace: LapTraceConfig;
@@ -1739,6 +1749,8 @@ export type SectorDeltaWidgetSettings = BaseWidgetSettings<SectorDeltaConfig>;
 export type DeltaSpeedWidgetSettings = BaseWidgetSettings<DeltaSpeedConfig>;
 export type CarSystemsWidgetSettings = BaseWidgetSettings<CarSystemsConfig>;
 export type HeartRateWidgetSettings = BaseWidgetSettings<HeartRateConfig>;
+export type BrowserSourceWidgetSettings =
+  BaseWidgetSettings<BrowserSourceConfig>;
 export type CornerNameWidgetSettings =
   BaseWidgetSettings<CornerNameOverlayConfig>;
 export type BattleWidgetSettings = BaseWidgetSettings<BattleConfig>;

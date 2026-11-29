@@ -93,7 +93,11 @@ export const WidgetContainer = memo(
       pointerEvents: editMode ? 'auto' : 'none',
     };
 
-    const widgetName = getWidgetName(id);
+    const customName =
+      typeof widget.config?.name === 'string' && widget.config.name.trim()
+        ? widget.config.name.trim()
+        : undefined;
+    const widgetName = customName ?? getWidgetName(id);
 
     return (
       <div style={containerStyle} data-widget-id={id}>
